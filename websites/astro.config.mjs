@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
 
 export default defineConfig({
-  site: 'https://onetech.anasnet.com',
+  site: 'https://one-tech-website.vercel.app',
   integrations: [tailwind()],
   output: 'static',
 });

@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { isPublished, sortByDateDesc } from '../lib/content';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const items = sortByDateDesc(await getCollection('articles', isPublished)).map((a) => ({
+  title: a.data.title,
+  excerpt: a.data.excerpt,
+  category: a.data.category.replace(/_/g, ' '),
+  url: `${base}/article/${a.slug}`,
+}));
+---
+<BaseLayout title="بحث">
+  <h1 class="text-2xl font-bold mb-6">بحث</h1>
+  <input id="q" type="search" placeholder="ابحث في المقالات" class="w-full border border-neutral-300 rounded-lg p-3 mb-6" />
+  <p id="none" class="text-neutral-500 hidden">لا توجد نتائج.</p>
+  <ul id="res" class="grid gap-3"></ul>
+  <script is:inline define:vars={{ items }}>
+    var q = document.getElementById('q'), res = document.getElementById('res'), none = document.getElementById('none');
+    function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+    function draw(){
+      var t = q.value.trim().toLowerCase();
+      var list = items.filter(function(a){return !t || (a.title + ' ' + a.excerpt).toLowerCase().indexOf(t) > -1});
+      none.classList.toggle('hidden', list.length > 0);
+      res.innerHTML = list.map(function(a){return '<li class="border border-neutral-200 rounded-lg p-4"><span class="text-sm text-neutral-500">'+esc(a.category)+'</span><a class="block text-lg font-bold" href="'+esc(a.url)+'">'+esc(a.title)+'</a><p class="text-neutral-600">'+esc(a.excerpt)+'</p></li>'}).join('');
+    }
+    q.addEventListener('input', draw); draw();
+  </script>
+</BaseLayout>
