@@ -21,7 +21,7 @@ Details in [TECHSTACK.md](./TECHSTACK.md).
 - Astro static site under `websites/`: home, category pages, article pages, client-side search, about, contact, privacy and terms.
 - 30 evergreen Arabic explainers (AI, automation, phones, apps). Each is written from the text of a Wikipedia page, which is linked at the end of the article. A model drafts the text and an automated pass checks every number against the source; sentences with unmatched numbers are removed.
 - Docker: `docker compose up --build` serves the built site on port 8080. GitHub Actions runs tests, the build and a container smoke test.
-- Hosting: Vercel (root directory `websites`, framework Astro). Live: https://one-tech-website.vercel.app/
+- Hosting: Vercel (root directory `websites`, framework Astro). Live: https://one-tech-website-six.vercel.app/
 
 ## Future development
 - More articles and a reviews section with real hands-on testing.
